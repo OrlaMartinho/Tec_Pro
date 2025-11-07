@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEC_PRO - Serviços com Qualidade</title>
+<style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Georgia', serif;}
+    body, html {height:100%; overflow-x:hidden;}
+
+    /* --- Tela de Boas-vindas --- */
+    #welcome {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+        background-size: cover;
+        display:flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #3399ff;
+        z-index: 9999;
+        text-align:center;
+        padding:20px;
+        animation: fadeIn 1s ease-out;
+    }
+    #welcome h1 {font-size:5rem; margin-bottom:20px; animation: logoPulse 2s infinite;}
+    #welcome p {font-size:1.5rem; color:#a8cfff; margin-bottom:30px;}
+    @keyframes logoPulse {0%,100%{transform:scale(1);} 50%{transform:scale(1.05);}}
+    @keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+
+    /* --- Página Principal --- */
+    #main {display:none; background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed; background-size: cover; color:#66aaff; text-align:center; padding:20px;}
+    header {background: rgba(0,0,0,0.7); padding: 30px 40px; border-radius:20px; margin-top:40px; display:inline-block; animation: fadeIn 1s ease-out;}
+    .logo {font-size:6rem; font-weight:bold; color:#3399ff; letter-spacing:5px; animation: logoPulse 2s infinite;}
+    .slogan {font-size:1.5rem; color:#5daeff; margin-top:10px;}
+    section {max-width:850px; margin:50px auto; line-height:1.8; background: rgba(0,0,0,0.6); padding:40px; border-radius:20px; box-shadow:0 0 20px rgba(0,0,50,0.5);}
+    h2 {font-size:2rem; margin-bottom:15px; color:#66aaff; text-transform:uppercase; letter-spacing:1px;}
+    ul {list-style:none; font-size:1.2rem; margin-bottom:20px; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:10px;}
+    ul li {background: rgba(255,255,255,0.05); padding:10px; border-radius:10px; transition:0.3s; display:flex; justify-content:space-between; align-items:center;}
+    ul li:hover {background: rgba(0,80,180,0.3);}
+    ul li button {padding:5px 10px; border:none; border-radius:8px; background:#3399ff; color:white; cursor:pointer; transition:0.3s;}
+    ul li button:hover {background:#0077ff; transform:scale(1.05);}
+    .call {font-size:1.2rem; color:#a8cfff; margin-top:10px;}
+    form {display:flex; flex-direction:column; gap:15px; margin-top:30px; background: rgba(0,0,0,0.5); padding:20px; border-radius:10px;}
+    input, textarea {padding:12px; border:none; border-radius:10px; outline:none; background:rgba(255,255,255,0.1); color:white; font-size:1rem;}
+    input::placeholder, textarea::placeholder {color:#a8cfff;}
+    button[type="submit"] {background:#3399ff; border:none; padding:12px; border-radius:10px; color:white; font-size:1rem; cursor:pointer; transition:0.3s;}
+    button[type="submit"]:hover {background:#0077ff; transform:scale(1.05);}
+    footer {margin-top:50px; font-size:1.1rem; color:#66aaff; background:rgba(0,0,0,0.7); padding:10px 20px; border-radius:10px; display:inline-block;}
+    footer span {font-weight:bold; color:#3399ff;}
+    .whatsapp {position: fixed; bottom:25px; right:25px; background-color:#25d366; color:white; border-radius:50%; padding:18px; font-size:1.8rem; text-decoration:none; box-shadow:0 0 10px rgba(0,0,0,0.5); animation:pulse 2s infinite; transition:0.3s;}
+    .whatsapp:hover {background-color:#1ebe5b; transform:scale(1.2);}
+    @keyframes pulse {0%,100%{transform:scale(1);} 50%{transform:scale(1.1);}}
+    .share {margin-top:30px;}
+    .share a {background:#3399ff; color:white; padding:8px 14px; border-radius:8px; text-decoration:none; margin:5px; display:inline-block; transition:0.3s;}
+    .share a:hover {background:#0077ff;}
+</style>
+</head>
+<body>
+
+<!-- TELA DE BOAS-VINDAS -->
+<div id="welcome">
+    <h1>Bem-vindo!</h1>
+    <p>Todos os nossos serviços estão às vossas ordens. Tenha bom proveito.</p>
+</div>
+
+<!-- PÁGINA PRINCIPAL -->
+<div id="main">
+    <header>
+        <div class="logo">TEC_PRO</div>
+        <div class="slogan">Serviços com Qualidade</div>
+    </header>
+
+    <section>
+        <h2>Os Nossos Serviços</h2>
+        <ul>
+            <li>Reparação de Equipamentos <button onclick="preencherServico('Reparação de Equipamentos')">Aderir</button></li>
+            <li>Manutenções Gerais <button onclick="preencherServico('Manutenções Gerais')">Aderir</button></li>
+            <li>Instalações Elétricas <button onclick="preencherServico('Instalações Elétricas')">Aderir</button></li>
+            <li>Reparação Completa do Projecto <button onclick="preencherServico('Reparação Completa do Projecto')">Aderir</button></li>
+            <li>Assistência Técnica <button onclick="preencherServico('Assistência Técnica')">Aderir</button></li>
+            <li>Montagem de Móveis <button onclick="preencherServico('Montagem de Móveis')">Aderir</button></li>
+            <li>Elaboração de Projecto <button onclick="preencherServico('Elaboração de Projecto')">Aderir</button></li>
+            <li>Revisão e Modificação de Projecto <button onclick="preencherServico('Revisão e Modificação de Projecto')">Aderir</button></li>
+            <li>Consultoria Técnica <button onclick="preencherServico('Consultoria Técnica')">Aderir</button></li>
+            <li>Avaliação ponta a ponta <button onclick="preencherServico('Avaliação ponta a ponta')">Aderir</button></li>
+            <li>Serviços de Soldadura <button onclick="preencherServico('Serviços de Soldadura')">Aderir</button></li>
+            <li>Acompanhamento Técnico <button onclick="preencherServico('Acompanhamento Técnico')">Aderir</button></li>
+        </ul>
+
+        <div class="call">Clique em “Aderir” no serviço desejado e preencha seus dados abaixo!</div>
+
+        <h2>Formulário de Adesão</h2>
+        <form id="formulario" action="https://formsubmit.co/orlandomartinho38@gmail.com" method="POST" onsubmit="sendWhatsApp(event);">
+            <input type="text" id="nome" name="nome" placeholder="O seu nome" required>
+            <input type="email" id="email" name="email" placeholder="O seu email" required>
+            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva a sua mensagem..." required></textarea>
+            <input type="hidden" id="servico" name="servico">
+            <button type="submit">Enviar Mensagem</button>
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://formsubmit.co/thanks.html">
+        </form>
+
+        <div class="share">
+            <p>📢 Partilhe o nosso site:</p>
+            <a href="https://wa.me/?text=Conhece%20a%20TEC_PRO%20-%20Serviços%20com%20Qualidade!%20Acede%20ao%20nosso%20site%20https://tecpro.netlify.app%20para%20aderir%20aos%20serviços." target="_blank">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://tecpro.netlify.app" target="_blank">Facebook</a>
+            <a href="https://twitter.com/intent/tweet?text=TEC_PRO%20-%20Serviços%20com%20Qualidade!%20Acede%20ao%20nosso%20site%20https://tecpro.netlify.app%20para%20aderir%20aos%20serviços." target="_blank">Instagram</a>
+        </div>
+    </section>
+
+    <footer>
+        Tel: <span>932 625 599</span><br><br>
+        Tel: <span>974 793 329</span>
+    </footer>
+
+    <a href="https://wa.me/244932625599" target="_blank" class="whatsapp">💬</a>
+</div>
+
+<script>
+    // Mostra automaticamente a página principal após 5 segundos
+    window.addEventListener("load", function() {
+        setTimeout(() => {
+            document.getElementById("welcome").style.display = "none";
+            document.getElementById("main").style.display = "block";
+        }, 5000);
+    });
+
+    function preencherServico(nomeServico) {
+        document.getElementById("servico").value = nomeServico;
+        alert(`Serviço selecionado: ${nomeServico}. Preencha seus dados abaixo e envie!`);
+        document.getElementById("formulario").scrollIntoView({behavior:"smooth"});
+    }
+
+    function sendWhatsApp(event){
+        event.preventDefault();
+        const nome = document.getElementById("nome").value;
+        const email = document.getElementById("email").value;
+        const servico = document.getElementById("servico").value;
+        const msg = document.getElementById("mensagem").value;
+        if(!servico){ alert("Selecione um serviço antes de enviar!"); return; }
+        const texto = `Olá! Sou ${nome}. Meu email é ${email}. Serviço desejado: ${servico}. Mensagem: ${msg}`;
+        window.open(`https://wa.me/244932625599?text=${encodeURIComponent(texto)}`, "_blank");
+        event.target.submit();
+    }
+</script>
+</body>
+</html>
